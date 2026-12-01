@@ -46,6 +46,19 @@ environment variables (add it to your ``.bashrc`` file or any other shell config
   echo "export KLAYOUT_HOME=\$HOME/.klayout" >> ~/.bashrc
   source ~/.bashrc
 
+To switch PDKs in the current terminal, set ``PDK`` to the directory name of
+the installed PDK under ``PDK_ROOT``. Replace ``<pdk_name>`` with that name.
+If the PDK is installed under a different parent directory, update ``PDK_ROOT``
+as well. For KLayout, set ``KLAYOUT_PATH`` again so it uses the new PDK path.
+
+.. code-block:: bash
+
+   export PDK=<pdk_name>
+   export KLAYOUT_PATH="$HOME/.klayout:$PDK_ROOT/$PDK/libs.tech/klayout"
+
+Launch your tools from the same terminal. To make the switch the default for
+new terminals, update the corresponding exports in ``~/.bashrc``.
+
 .. note::
     The configuration set up an own clone of the PDK for a linux user. 
 
